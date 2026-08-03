@@ -1,0 +1,381 @@
+/* ===========================
+   Map-Only Playground Styles
+   =========================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg: #1a1a2e;
+  --surface: #16213e;
+  --accent-temp:     #ff6b6b;
+  --accent-price:    #ffd93d;
+  --accent-color:    #4ecdc4;
+  --accent-user:     #a29bfe;
+  --accent-progress: #6bcb77;
+  --text: #eaeaea;
+  --muted: #9a9ab0;
+  --radius: 16px;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  padding-bottom: 60px;
+}
+
+/* ── Banner ── */
+.banner {
+  background: linear-gradient(90deg, #e84393, #a29bfe, #4ecdc4, #ffd93d, #ff6b6b);
+  background-size: 300% 100%;
+  animation: bannerSlide 5s linear infinite;
+  color: #fff;
+  text-align: center;
+  padding: 10px 16px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  letter-spacing: 1px;
+}
+
+@keyframes bannerSlide {
+  0%   { background-position: 0%   50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0%   50%; }
+}
+
+/* ── Header ── */
+header {
+  text-align: center;
+  padding: 48px 24px 32px;
+}
+
+header h1 {
+  font-size: clamp(2rem, 5vw, 3rem);
+  font-weight: 800;
+  background: linear-gradient(135deg, #a29bfe, #4ecdc4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 1rem;
+  margin-bottom: 16px;
+}
+
+.subtitle code {
+  color: #4ecdc4;
+  font-size: 1.05em;
+}
+
+.map-counter {
+  display: inline-block;
+  background: linear-gradient(135deg, #a29bfe22, #4ecdc422);
+  border: 1px solid #a29bfe55;
+  border-radius: 50px;
+  padding: 8px 24px;
+  font-size: 0.9rem;
+  color: #a29bfe;
+  font-weight: 600;
+}
+
+/* ── Grid ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 28px;
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ── Card Base ── */
+.card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  padding: 28px;
+  border-top: 4px solid transparent;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.4);
+}
+
+/* ── Card Accent Colors ── */
+.card--temp     { border-top-color: var(--accent-temp);     }
+.card--price    { border-top-color: var(--accent-price);    }
+.card--color    { border-top-color: var(--accent-color);    }
+.card--user     { border-top-color: var(--accent-user);     }
+.card--progress { border-top-color: var(--accent-progress); }
+
+.card h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.card--temp     h2 { color: var(--accent-temp);     }
+.card--price    h2 { color: var(--accent-price);    }
+.card--color    h2 { color: var(--accent-color);    }
+.card--user     h2 { color: var(--accent-user);     }
+.card--progress h2 { color: var(--accent-progress); }
+
+.desc {
+  color: var(--muted);
+  font-size: 0.875rem;
+  line-height: 1.6;
+  margin-bottom: 16px;
+}
+
+.desc code {
+  color: #4ecdc4;
+}
+
+/* ── Input Row ── */
+.input-row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  background: #0f3460;
+  border: 1px solid #2a2a5a;
+  border-radius: 10px;
+  color: #eaeaea;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.875rem;
+  padding: 10px 14px;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+input[type="text"]:focus {
+  border-color: #a29bfe;
+}
+
+/* ── Buttons ── */
+button {
+  background: linear-gradient(135deg, #a29bfe, #4ecdc4);
+  border: none;
+  border-radius: 10px;
+  color: #1a1a2e;
+  cursor: pointer;
+  font-family: 'Poppins', sans-serif;
+  font-size: 0.875rem;
+  font-weight: 700;
+  padding: 10px 20px;
+  transition: opacity 0.2s, transform 0.15s;
+  white-space: nowrap;
+}
+
+button:hover  { opacity: 0.88; transform: scale(1.04); }
+button:active { transform: scale(0.97); }
+
+/* ── Output area ── */
+.output {
+  min-height: 20px;
+}
+
+/* ── Fade + slide animation ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0);    }
+}
+
+.animate-in {
+  animation: fadeUp 0.35s ease both;
+}
+
+/* ── Section 1: Temperature Badges ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #0f3460;
+  border-radius: 50px;
+  border: 1px solid var(--accent-temp);
+  color: var(--accent-temp);
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin: 4px;
+  padding: 6px 14px;
+}
+
+/* ── Section 2: Price Tag Cards ── */
+.price-tag {
+  background: #0f3460;
+  border-radius: 12px;
+  border: 1px solid #2a2a5a;
+  display: inline-block;
+  margin: 5px;
+  padding: 12px 16px;
+  vertical-align: top;
+  min-width: 120px;
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.price-tag:hover { transform: scale(1.04); }
+
+.price-tag .item-id   { color: var(--muted); font-size: 0.7rem; }
+.price-tag .original  { text-decoration: line-through; color: var(--muted); font-size: 0.8rem; }
+.price-tag .with-tax  { color: var(--accent-price); font-size: 1.1rem; font-weight: 700; }
+.price-tag .sale-badge {
+  background: #e84393;
+  border-radius: 50px;
+  color: #fff;
+  display: inline-block;
+  font-size: 0.65rem;
+  font-weight: 700;
+  margin-top: 4px;
+  padding: 2px 8px;
+  text-transform: uppercase;
+}
+
+/* ── Section 3: Color Swatches ── */
+.color-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.swatch {
+  border-radius: 12px;
+  cursor: pointer;
+  height: 80px;
+  width: 80px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 6px;
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: rgba(255,255,255,0.9);
+  text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+}
+
+.swatch:hover {
+  transform: scale(1.12);
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+
+.toast {
+  background: #a29bfe;
+  border-radius: 8px;
+  color: #1a1a2e;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-top: 10px;
+  opacity: 0;
+  padding: 6px 14px;
+  transition: opacity 0.3s;
+}
+
+.toast.visible { opacity: 1; }
+
+/* ── Section 4: User Cards ── */
+.user-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 12px;
+}
+
+.user-card {
+  background: #0f3460;
+  border-radius: 14px;
+  border: 1px solid #2a2a5a;
+  padding: 18px 14px;
+  text-align: center;
+  transition: transform 0.2s;
+}
+
+.user-card:hover { transform: translateY(-3px); }
+
+.avatar {
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  font-weight: 800;
+  height: 52px;
+  margin: 0 auto 10px;
+  width: 52px;
+  color: #1a1a2e;
+}
+
+.user-card .name   { font-size: 0.88rem; font-weight: 700; }
+.user-card .role   { color: var(--muted); font-size: 0.72rem; margin: 2px 0 6px; }
+.user-card .grade  {
+  background: var(--accent-user);
+  border-radius: 50px;
+  color: #1a1a2e;
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 2px 10px;
+}
+.user-card .uid    { color: var(--muted); font-size: 0.68rem; margin-top: 4px; }
+
+/* ── Section 5: Progress Bars ── */
+.progress-item {
+  margin-bottom: 14px;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  margin-bottom: 5px;
+}
+
+.progress-label .task-name  { font-weight: 600; }
+.progress-label .task-pct   { color: var(--muted); }
+
+.progress-track {
+  background: #0f3460;
+  border-radius: 50px;
+  height: 12px;
+  overflow: hidden;
+  width: 100%;
+}
+
+.progress-fill {
+  border-radius: 50px;
+  height: 100%;
+  width: 0%;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ── Footer ── */
+footer {
+  text-align: center;
+  padding: 40px 24px 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+footer code { color: #4ecdc4; }
+
+/* ── Responsive ── */
+@media (max-width: 600px) {
+  .grid { grid-template-columns: 1fr; padding: 0 16px; }
+  header { padding: 32px 16px 24px; }
+}
