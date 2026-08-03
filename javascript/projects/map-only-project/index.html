@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🗺️ Array .map() Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="banner">.map() powers everything here 💪</div>
+
+  <header>
+    <h1>🗺️ Array .map() Playground</h1>
+    <p class="subtitle">Everything on this page is powered by <code>.map()</code></p>
+    <div id="map-counter" class="map-counter">Loading...</div>
+  </header>
+
+  <main class="grid">
+
+    <!-- Section 1: Temperature Converter -->
+    <section class="card card--temp" id="section-temp">
+      <h2>🌡️ Temperature Converter</h2>
+      <p class="desc">Type comma-separated Fahrenheit values and <code>.map()</code> converts them all instantly.</p>
+      <div class="input-row">
+        <input type="text" id="temp-input" placeholder="e.g. 72, 68, 70, 74" value="72, 68, 70, 74, 77, 75, 79" />
+        <button id="temp-btn">Convert</button>
+      </div>
+      <div id="temp-output" class="output"></div>
+    </section>
+
+    <!-- Section 2: Price Tag Generator -->
+    <section class="card card--price" id="section-price">
+      <h2>🛒 Price Tag Generator</h2>
+      <p class="desc">Enter comma-separated prices and <code>.map()</code> adds tax and sale badges automatically.</p>
+      <div class="input-row">
+        <input type="text" id="price-input" placeholder="e.g. 100, 250, 49" value="100, 250, 49, 399, 799, 15, 60" />
+        <button id="price-btn">Generate</button>
+      </div>
+      <div id="price-output" class="output"></div>
+    </section>
+
+    <!-- Section 3: Color Palette Builder -->
+    <section class="card card--color" id="section-color">
+      <h2>🎨 Color Palette Builder</h2>
+      <p class="desc"><code>.map()</code> transforms hex codes into swatches. Click any swatch to copy its hex!</p>
+      <div class="input-row">
+        <input type="text" id="color-input" placeholder="#FF6B6B, #4ECDC4, ..." value="#FF6B6B, #4ECDC4, #45B7D1, #96CEB4, #FFEAA7, #DDA0DD, #98D8C8" />
+        <button id="color-btn">Build</button>
+      </div>
+      <div id="color-output" class="output color-grid"></div>
+      <div id="color-toast" class="toast"></div>
+    </section>
+
+    <!-- Section 4: User Card Generator -->
+    <section class="card card--user" id="section-user">
+      <h2>👤 User Card Generator</h2>
+      <p class="desc"><code>.map()</code> transforms raw user data into styled profile cards with grades.</p>
+      <button id="user-btn">Generate Cards</button>
+      <div id="user-output" class="output user-grid"></div>
+    </section>
+
+    <!-- Section 5: Progress Bar Visualizer -->
+    <section class="card card--progress" id="section-progress">
+      <h2>📊 Progress Bar Visualizer</h2>
+      <p class="desc"><code>.map()</code) renders animated progress bars for each learning task.</p>
+      <button id="progress-btn">Show Progress</button>
+      <div id="progress-output" class="output"></div>
+    </section>
+
+  </main>
+
+  <footer>
+    <p>Built with ❤️ using only <code>Array.map()</code> — no for loops, no .filter(), no .forEach()!</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
