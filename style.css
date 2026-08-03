@@ -1,0 +1,134 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-hue: 220;
+    --accent-hue: 45;
+    --bg-primary: hsl(var(--primary-hue), 15%, 95%);
+    --bg-card: hsl(0, 0%, 100%);
+    --text-primary: hsl(var(--primary-hue), 20%, 20%);
+    --text-accent: hsl(var(--accent-hue), 80%, 45%);
+    --border-soft: hsl(var(--primary-hue), 15%, 85%);
+    --shadow-soft: 0 2px 8px hsla(var(--primary-hue), 20%, 20%, 0.08);
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.practice-container {
+    width: 90%;
+    max-width: 1100px;
+    padding: 2rem;
+}
+
+.hub-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.hub-header h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.5rem;
+}
+
+.tagline {
+    font-size: 1.1rem;
+    color: var(--text-accent);
+    font-weight: 500;
+}
+
+.exercise-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.welcome-card,
+.quick-links {
+    background: var(--bg-card);
+    padding: 2rem;
+    border-radius: 12px;
+    box-shadow: var(--shadow-soft);
+    border: 1px solid var(--border-soft);
+}
+
+.welcome-card h2,
+.quick-links h3 {
+    margin-bottom: 1rem;
+    color: var(--text-primary);
+}
+
+.welcome-card p {
+    margin-bottom: 1.5rem;
+    line-height: 1.8;
+}
+
+code {
+    background: var(--bg-primary);
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-family: 'Courier New', monospace;
+    font-size: 0.9rem;
+}
+
+.action-button {
+    background: var(--text-accent);
+    color: white;
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.action-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px hsla(var(--accent-hue), 80%, 45%, 0.3);
+}
+
+.action-button:active {
+    transform: translateY(0);
+}
+
+.nav-list {
+    list-style: none;
+}
+
+.nav-list li {
+    margin-bottom: 0.75rem;
+}
+
+.nav-list a {
+    color: var(--text-accent);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-list a:hover {
+    color: var(--text-primary);
+    text-decoration: underline;
+}
+
+.hub-footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: hsl(var(--primary-hue), 15%, 50%);
+    font-size: 0.9rem;
+}
